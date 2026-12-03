@@ -4,6 +4,31 @@ Every Warden release, newest first: what’s new, what’s fixed, security fixes
 
 Installed copies update themselves. To install Warden for the first time, get the latest **Warden-Setup** from [Releases](../../releases/latest).
 
+## 0.10.3 · Security update + extensions from a folder
+
+*2 December 2026*
+
+Both engines get the latest security fixes (Warden Media jumps four Chromium versions), and you can add a Chrome extension from a folder on your PC, like Chrome’s “Load unpacked”.
+
+### New
+
+- Puzzle button → “Add extension from folder…”: pick the folder that has the extension’s manifest.json in it. Warden says what it can do, warns that nobody has reviewed it, and then it works in all your profiles like one from the Chrome Web Store (pin it, open its options, remove it). Changed the files? Add the same folder again to update it.
+- Typing chrome://extensions now opens Warden’s extensions menu instead of a dead end.
+
+### Security
+
+- Main Warden moves to Electron 45.5.0 (Chromium 156.0.8078.109, up from 156.0.8078.80). Electron 45.2.3, 45.3.0, 45.3.2 and 45.4.1 each brought back security fixes from newer Chromium, V8 (the JavaScript engine), ANGLE, Dawn, Skia, PDFium and FFmpeg: the parts of the browser that web pages, graphics, PDFs and videos reach.
+- Warden Media (Netflix, Disney+, Spotify) moves from castlabs Electron 44.10.1 (Chromium 152) to 45.2.1 (Chromium 156): four Chromium versions of security fixes at once, still signed for Widevine.
+- The list of web domains Warden uses to spot look-alike and scam addresses (tldts) is updated to 7.6.4.
+- Extensions added from a folder are copied into Warden, never update themselves from anywhere, and stay out of burner, quarantine and Bitwarden tabs like every other extension. Folders with links to other folders are refused.
+
+### What we looked up
+
+- [Electron 45.5.0 release notes (Chromium 156.0.8078.109)](https://github.com/electron/electron/releases/tag/v45.5.0)
+- [Electron 45.3.0 release notes (backported Chromium, Dawn and V8 fixes)](https://github.com/electron/electron/releases/tag/v45.3.0)
+- [castlabs Electron 45.2.1+wvcus (Widevine build of Electron 45.2.1)](https://github.com/castlabs/electron-releases/releases/tag/v45.2.1%2Bwvcus)
+- [Chrome Releases: Stable Channel Update for Desktop, Nov 17 2026 (Chrome 158)](https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_01699533288.html)
+
 ## 0.10.2 · Profiles you can read at a glance
 
 *27 November 2026*

@@ -4,6 +4,46 @@ Every Warden release, newest first: what’s new, what’s fixed, security fixes
 
 Installed copies update themselves. To install Warden for the first time, get the latest **Warden-Setup** from [Releases](../../releases/latest).
 
+## 0.10.5 · Broken sites fixed + security update
+
+*23 December 2026*
+
+Fixes the ad blocker breaking Discord, Steam, DuckDuckGo and other sites. The browser engine gets the newest security fixes, and Warden now stops “FileFix”, the fake-document trick that has you paste a hidden command into File Explorer.
+
+### Fixed
+
+- Sites breaking at random (DuckDuckGo “The server encountered an error”, Discord not opening, Steam missing pictures and more): the ad blocker misread a uBlock Origin rule it doesn’t support and blocked any script, picture or request with the letters “de” in its address. Rules like that are now left out; ads are blocked as before.
+
+### Security
+
+- Main Warden moves from Electron 45.5.0 to 45.8.2 (Chromium 156.0.8078.159, up from 156.0.8078.109). Electron 45.6.0 to 45.8.2 bring back fixes from newer Chromium, V8 (the JavaScript engine), ANGLE, Dawn, PDFium, Skia, ICU, WebRTC and LevelDB, plus a zstd fix and Node.js 24.24.0.
+- The list of web domains Warden uses to spot look-alike and scam addresses (tldts) is updated to 7.6.10.
+- New: “FileFix” is blocked. A page pretends to share a document and tells you to paste its “file path” into File Explorer’s address bar; what it really copied is a command, pushed out of sight with spaces so Explorer only shows the fake path. Warden now refuses those copies, the same way it already stops the “press Win+R and paste” ClickFix pages.
+- New: ClickFix commands disguised with cmd’s escape character (p^ower^shell instead of powershell, %ComSpec% instead of cmd) are now recognised and refused too; Windows runs them exactly like the plain command.
+- New: fake “verify you are human” pages that have you paste a “finger … | cmd” command (an old Windows tool used to fetch the attacker’s commands) are refused like other ClickFix pages.
+
+### What we looked up
+
+- [Electron 45.8.2 (Chromium 156.0.8078.159, Node 24.24.0)](https://releases.electronjs.org/release/v45.8.2)
+- [Electron 45.8.0 (Chromium 156.0.8078.149; backported ANGLE, Chromium, Dawn, PDFium, Skia, V8 fixes)](https://releases.electronjs.org/release/v45.8.0)
+- [Electron 45.7.0 (Chromium 156.0.8078.129, Node 24.23.0; backported ANGLE, Chromium, Dawn, ICU, Skia, V8, WebRTC fixes)](https://releases.electronjs.org/release/v45.7.0)
+- [Electron 45.6.1 release notes (Chromium 156.0.8078.129)](https://github.com/electron/electron/releases/tag/v45.6.1)
+- [Electron 45.6.0 release notes (Chromium 156.0.8078.114, zstd fix)](https://github.com/electron/electron/releases/tag/v45.6.0)
+
+## 0.10.4 · Sleep that forgets nothing, extensions that stay on
+
+*3 December 2026*
+
+Tabs you filled in are paused instead of reloaded, so card numbers, “Remember me for 30 days” and form steps are still there; extensions’ background parts are kept running.
+
+### New
+
+- Extensions (Bitwarden and others) stopping until Warden was restarted: Warden now keeps every extension’s background part running in all your profiles, instead of starting it only when Warden opens and leaving the rest to Chromium. In our tests extensions kept working through long idle stretches; if one still stops responding, say which one and what you did just before.
+
+### Fixed
+
+- Sleeping tabs lost what you filled in: a card number, a ticked “Remember me for 30 days”, the step you were on in a checkout or sign-up. Only text boxes and videos were kept. A tab you typed in, ticked something in, or clicked through a form in is now paused instead: it stops using the CPU in the background but stays exactly as you left it, and nothing reloads when you come back. Tabs you only looked at still sleep and free their memory like before.
+
 ## 0.10.3 · Security update + extensions from a folder
 
 *2 December 2026*
